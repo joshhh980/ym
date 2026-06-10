@@ -1,15 +1,26 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import { useColorScheme } from 'react-native';
+import * as CONFIG from "@/config";
+import AppContext from "@/contexts/AppContext";
+import { Stack } from 'expo-router';
+import { useState } from "react";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+export default function App() {
+  const [lang, setLang] = useState(CONFIG.defaultLang);
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const t = (key) => CONFIG.strings[lang][key] ?? CONFIG.strings["en"][key] ?? key;
+  const toggleLang = () => setLang(l => l === "en" ? "fr" : "en");
+
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
-  );
+    <AppContext.Provider
+      value={{
+        t,
+        toggleLang,
+      }}
+    >
+      <Stack>
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+      </Stack>
+    </AppContext.Provider>
+  )
+
 }

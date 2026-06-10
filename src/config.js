@@ -1,10 +1,222 @@
-import { useEffect, useState } from "react";
+// ═══════════════════════════════════════════════════════════
+//  CONFIG — All strings, theme tokens, and app metadata live here
+// ═══════════════════════════════════════════════════════════
+export const CONFIG = {
+  appName: "Pioneers-YMLD",
+  version: "1.0.0",
+  defaultLang: "en",
+  theme: {
+    greenDeep:  "#1B4332",
+    greenMid:   "#2D6A4F",
+    greenLight: "#74C69D",
+    greenPale:  "#D8F3DC",
+    ochre:      "#D4A017",
+    ochrePale:  "#FFF3CD",
+    white:      "#F8FAF7",
+    charcoal:   "#1A1A2E",
+    navy:       "#2D3561",
+    grey:       "#6B7280",
+    greyLight:  "#E5E7EB",
+    red:        "#EF4444",
+    redPale:    "#FEE2E2",
+    green600:   "#059669",
+    green100:   "#D1FAE5",
+  },
+  strings: {
+    en: {
+      // Onboarding
+      "slide0.tag":  "Ghana's Flagship Initiative",
+      "slide0.h1a":  "Free Primary",
+      "slide0.h1b":  "Healthcare",
+      "slide0.h1c":  "for All",
+      "slide0.p":    "Launched by President Mahama on April 15, 2026 — every citizen and legal resident now has access to essential health services at no cost.",
+      "slide1.tag":  "What's Covered",
+      "slide1.h1a":  "Six Core",
+      "slide1.h1b":  "Service",
+      "slide1.h1c":  "Packages",
+      "slide1.p":    "From routine screenings to emergency stabilisation — all free at CHPS compounds, health centres, and polyclinics nationwide.",
+      "slide2.tag":  "Access & Coverage",
+      "slide2.h1a":  "No Card?",
+      "slide2.h1b":  "No Problem.",
+      "slide2.h1c":  "",
+      "slide2.p":    "Only your Ghana Card or any valid ID needed. No NHIS card required at the primary level.",
+      "stat.districts":  "Districts in Phase 1",
+      "stat.points":     "Service Points",
+      "stat.coverage":   "UHC Target 2030",
+      "btn.skip":    "Skip",
+      "btn.next":    "Next →",
+      "btn.start":   "Get Started →",
+      "chip.preventive": "Preventive Care",
+      "chip.maternal":   "Maternal & Child",
+      "chip.curative":   "Basic Curative",
+      "chip.mental":     "Mental Health",
+      "chip.family":     "Family Planning",
+      "chip.emergency":  "Emergency Care",
+      // Dashboard
+      "dash.greeting":   "Hello, Welcome",
+      "dash.title":      "FPHC Dashboard",
+      "dash.subtitle":   "Free Primary Health Care · Ghana 🇬🇭",
+      "status.active":   "FPHC is Active",
+      "status.msg":      "Services available in your region. No NHIS card required.",
+      "section.explore": "EXPLORE SERVICES",
+      "card.pkg.title":  "Service Packages",
+      "card.pkg.desc":   "Browse all 6 free healthcare packages",
+      "card.loc.title":  "Find Providers",
+      "card.loc.desc":   "Locate CHPS, health centres & polyclinics near you",
+      "card.nhis.title": "NHIS Enrolment",
+      "card.nhis.desc":  "Free NHIS registration & renewal — any facility",
+      "section.stats":   "KEY FIGURES",
+      "qstat.districts": "Target Districts\nPhase 1",
+      "qstat.points":    "Service Delivery\nPoints",
+      "qstat.national":  "National Rollout\nTarget",
+      // Packages screen
+      "pkg.title":       "Service Packages",
+      "pkg.sub":         "All services are completely free of charge",
+      "pkg.preventive":  "Preventive Care",
+      "pkg.maternal":    "Maternal & Child Health",
+      "pkg.curative":    "Basic Curative Services",
+      "pkg.mental":      "Mental Health",
+      "pkg.family":      "Family Planning",
+      "pkg.emergency":   "Emergency Stabilisation",
+      "badge.free":      "FREE",
+      "p1.i1": "Routine health screenings & blood pressure checks",
+      "p1.i2": "Diabetes & hypertension screening",
+      "p1.i3": "Health education & promotion",
+      "p1.i4": "Safe water & sanitation guidance",
+      "p2.i1": "Antenatal & postnatal care",
+      "p2.i2": "Safe delivery support",
+      "p2.i3": "Child immunisations",
+      "p2.i4": "Neonatal & newborn care",
+      "p2.i5": "Menstrual hygiene education",
+      "p3.i1": "Malaria treatment with available medications",
+      "p3.i2": "Respiratory infection treatment",
+      "p3.i3": "Cholera & diarrhoeal disease management",
+      "p3.i4": "Common illness diagnosis & treatment",
+      "p4.i1": "Mental health screening & assessment",
+      "p4.i2": "Basic counselling & referral",
+      "p4.i3": "Community mental health outreach",
+      "p5.i1": "Contraceptive counselling & provision",
+      "p5.i2": "Reproductive health education",
+      "p5.i3": "Sexual & reproductive health screening",
+      "p6.i1": "First aid & emergency triage",
+      "p6.i2": "Stabilisation before referral to district hospitals",
+      "p6.i3": "Referral for advanced conditions (dialysis via Mahama Cares)",
+      // Locations screen
+      "loc.title":       "Find Providers",
+      "loc.sub":         "Primary healthcare facilities near you",
+      "map.caption":     "Live map — coming soon",
+      "filter.all":      "All",
+      "filter.chps":     "CHPS",
+      "filter.health":   "Health Centres",
+      "filter.poly":     "Polyclinics",
+      "filter.mobile":   "Mobile Points",
+      "type.chps":       "CHPS Compound",
+      "type.health":     "Health Centre",
+      "type.poly":       "Polyclinic",
+      "type.mobile":     "Mobile Service Point",
+      "open.yes":        "Open Now",
+      "open.no":         "Closed",
+    },
+    fr: {
+      "slide0.tag":  "Initiative Phare du Ghana",
+      "slide0.h1a":  "Soins Primaires",
+      "slide0.h1b":  "Gratuits",
+      "slide0.h1c":  "pour Tous",
+      "slide0.p":    "Lancé par le Président Mahama le 15 avril 2026 — chaque citoyen a désormais accès aux services de santé essentiels sans frais.",
+      "slide1.tag":  "Ce qui est couvert",
+      "slide1.h1a":  "Six Forfaits",
+      "slide1.h1b":  "de Services",
+      "slide1.h1c":  "Essentiels",
+      "slide1.p":    "Des bilans de routine à la stabilisation d'urgence — tout gratuit dans les centres CHPS, centres de santé et polycliniques.",
+      "slide2.tag":  "Accès et Couverture",
+      "slide2.h1a":  "Pas de carte ?",
+      "slide2.h1b":  "Pas de problème.",
+      "slide2.h1c":  "",
+      "slide2.p":    "Votre carte Ghana ou toute pièce d'identité valide suffit. Aucune carte NHIS requise au niveau primaire.",
+      "stat.districts":  "Districts Phase 1",
+      "stat.points":     "Points de Service",
+      "stat.coverage":   "Objectif CSU 2030",
+      "btn.skip":    "Passer",
+      "btn.next":    "Suivant →",
+      "btn.start":   "Commencer →",
+      "chip.preventive": "Soins Préventifs",
+      "chip.maternal":   "Mère & Enfant",
+      "chip.curative":   "Soins Curatifs",
+      "chip.mental":     "Santé Mentale",
+      "chip.family":     "Planification Familiale",
+      "chip.emergency":  "Urgences",
+      "dash.greeting":   "Bonjour, Bienvenue",
+      "dash.title":      "Tableau de Bord FPHC",
+      "dash.subtitle":   "Soins de Santé Primaires Gratuits · Ghana 🇬🇭",
+      "status.active":   "FPHC est Actif",
+      "status.msg":      "Services disponibles dans votre région. Aucune carte NHIS requise.",
+      "section.explore": "EXPLORER LES SERVICES",
+      "card.pkg.title":  "Forfaits de Services",
+      "card.pkg.desc":   "Parcourir les 6 forfaits de soins gratuits",
+      "card.loc.title":  "Trouver des Prestataires",
+      "card.loc.desc":   "Localiser les centres CHPS, de santé et polycliniques",
+      "card.nhis.title": "Inscription NHIS",
+      "card.nhis.desc":  "Inscription & renouvellement gratuits — toute structure",
+      "section.stats":   "CHIFFRES CLÉS",
+      "qstat.districts": "Districts Cibles\nPhase 1",
+      "qstat.points":    "Points de\nPrestation",
+      "qstat.national":  "Déploiement\nNational",
+      "pkg.title":       "Forfaits de Services",
+      "pkg.sub":         "Tous les services sont entièrement gratuits",
+      "pkg.preventive":  "Soins Préventifs",
+      "pkg.maternal":    "Santé Maternelle & Infantile",
+      "pkg.curative":    "Soins Curatifs de Base",
+      "pkg.mental":      "Santé Mentale",
+      "pkg.family":      "Planification Familiale",
+      "pkg.emergency":   "Stabilisation d'Urgence",
+      "badge.free":      "GRATUIT",
+      "p1.i1": "Bilans de santé & contrôle de la tension artérielle",
+      "p1.i2": "Dépistage du diabète & de l'hypertension",
+      "p1.i3": "Éducation & promotion de la santé",
+      "p1.i4": "Conseils sur l'eau potable & l'assainissement",
+      "p2.i1": "Soins prénataux & postnataux",
+      "p2.i2": "Soutien à l'accouchement sécurisé",
+      "p2.i3": "Vaccinations infantiles",
+      "p2.i4": "Soins néonataux",
+      "p2.i5": "Éducation à l'hygiène menstruelle",
+      "p3.i1": "Traitement du paludisme",
+      "p3.i2": "Traitement des infections respiratoires",
+      "p3.i3": "Prise en charge du choléra",
+      "p3.i4": "Diagnostic & traitement des maladies courantes",
+      "p4.i1": "Dépistage en santé mentale",
+      "p4.i2": "Conseil de base & orientation",
+      "p4.i3": "Sensibilisation communautaire",
+      "p5.i1": "Conseil & fourniture de contraceptifs",
+      "p5.i2": "Éducation à la santé reproductive",
+      "p5.i3": "Dépistage de la santé sexuelle",
+      "p6.i1": "Premiers secours & triage d'urgence",
+      "p6.i2": "Stabilisation avant transfert vers les hôpitaux",
+      "p6.i3": "Orientation pour cas complexes (dialyse via Mahama Cares)",
+      "loc.title":       "Trouver des Prestataires",
+      "loc.sub":         "Établissements de soins primaires près de vous",
+      "map.caption":     "Carte en direct — bientôt disponible",
+      "filter.all":      "Tous",
+      "filter.chps":     "CHPS",
+      "filter.health":   "Centres de Santé",
+      "filter.poly":     "Polycliniques",
+      "filter.mobile":   "Points Mobiles",
+      "type.chps":       "Centre CHPS",
+      "type.health":     "Centre de Santé",
+      "type.poly":       "Polyclinique",
+      "type.mobile":     "Point de Service Mobile",
+      "open.yes":        "Ouvert",
+      "open.no":         "Fermé",
+    },
+  },
+};
+
+
 
 
 // ═══════════════════════════════════════════════════════════
 //  DATA
 // ═══════════════════════════════════════════════════════════
-const PACKAGES = [
+export const PACKAGES = [
   { emoji: "🩺", nameKey: "pkg.preventive", items: ["p1.i1","p1.i2","p1.i3","p1.i4"], color: "#1B4332" },
   { emoji: "🤱", nameKey: "pkg.maternal",   items: ["p2.i1","p2.i2","p2.i3","p2.i4","p2.i5"], color: "#2D6A4F" },
   { emoji: "💊", nameKey: "pkg.curative",   items: ["p3.i1","p3.i2","p3.i3","p3.i4"], color: "#1B4332" },
@@ -13,7 +225,7 @@ const PACKAGES = [
   { emoji: "🚑", nameKey: "pkg.emergency",  items: ["p6.i1","p6.i2","p6.i3"], color: "#2D6A4F" },
 ];
 
-const LOCATIONS = [
+export const LOCATIONS = [
   { id:1, type:"chps",   emoji:"🏠", name:"Dodowa CHPS Compound",          typeKey:"type.chps",   address:"Shai Osudoku District, Greater Accra", open:true  },
   { id:2, type:"health", emoji:"🏥", name:"Shai Osudoku District Hospital", typeKey:"type.health", address:"Dodowa, Greater Accra Region",         open:true  },
   { id:3, type:"poly",   emoji:"🏛️", name:"Accra Central Polyclinic",       typeKey:"type.poly",   address:"Korle-Bu, Accra",                      open:true  },
@@ -22,14 +234,14 @@ const LOCATIONS = [
   { id:6, type:"chps",   emoji:"🏠", name:"Sefwi Akontombra CHPS",          typeKey:"type.chps",   address:"Western North Region",                 open:true  },
 ];
 
-const CHIPS = ["chip.preventive","chip.maternal","chip.curative","chip.mental","chip.family","chip.emergency"];
+export const CHIPS = ["chip.preventive","chip.maternal","chip.curative","chip.mental","chip.family","chip.emergency"];
 
 // ═══════════════════════════════════════════════════════════
 //  STYLES (React Native StyleSheet pattern — plain objects)
 // ═══════════════════════════════════════════════════════════
-const C = CONFIG.theme;
+export const C = CONFIG.theme;
 
-const S = {
+export const S = StyleSheet.create({
   // Shell
   safeArea:      { display:"flex", flexDirection:"column", width:"100%", height:"100%", background:C.charcoal, alignItems:"center", justifyContent:"center", fontFamily:"'Inter',sans-serif" },
   device:        { width:390, height:844, background:C.white, borderRadius:44, overflow:"hidden", position:"relative", display:"flex", flexDirection:"column", boxShadow:"0 32px 80px rgba(0,0,0,.65)", userSelect:"none" },
@@ -131,282 +343,14 @@ const S = {
   locAddress:    { fontSize:11.5, color:C.grey, marginTop:3 },
   locOpen:       { fontSize:11, fontWeight:700, color:C.green600, background:C.green100, borderRadius:6, padding:"2px 8px", marginTop:5, display:"inline-block" },
   locClosed:     { color:C.red, background:C.redPale },
-};
-
-// ═══════════════════════════════════════════════════════════
-//  HOOKS
-// ═══════════════════════════════════════════════════════════
-function usePulse(interval = 1200) {
-  const [pulse, setPulse] = useState(false);
-  useEffect(() => {
-    const id = setInterval(() => setPulse(p => !p), interval);
-    return () => clearInterval(id);
-  }, [interval]);
-  return pulse;
-}
-
-// ═══════════════════════════════════════════════════════════
-//  SUB-COMPONENTS
-// ═══════════════════════════════════════════════════════════
-
-function LangToggle({ lang, onToggle, dark }) {
-  const [hover, setHover] = useState(false);
-  return (
-    <button
-      style={{ ...S.langBtn, ...(dark ? S.langBtnDark : {}), ...(hover ? { opacity:.85 } : {}) }}
-      onClick={onToggle}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-    >
-      {lang === "en" ? "🇫🇷 FR" : "🇬🇧 EN"}
-    </button>
-  );
-}
-
-function StatusDot() {
-  const pulse = usePulse(1600);
-  return (
-    <div style={{ ...S.statusDot, boxShadow: pulse ? `0 0 0 8px rgba(45,106,79,.06)` : `0 0 0 4px rgba(45,106,79,.2)`, transition:"box-shadow .6s" }} />
-  );
-}
+})
 
 
-// ─── DASHBOARD ────────────────────────────────────────────
-function DashboardScreen({ t, onPackages, onLocations }) {
-  const pulse = usePulse(1800);
 
-  return (
-    <div style={S.screen}>
-      {/* Header */}
-      <div style={S.dashHeader}>
-        <div style={S.dashGreeting}>{t("dash.greeting")}</div>
-        <div style={S.dashTitle}>{t("dash.title")}</div>
-        <div style={S.dashSub}>{t("dash.subtitle")}</div>
-        {/* ECG line */}
-        <svg style={{ position:"absolute", bottom:38, left:0, right:0, width:"100%", height:22, opacity:.4 }} viewBox="0 0 390 22" preserveAspectRatio="none">
-          <polyline points="0,11 50,11 70,4 80,18 90,11 130,11 165,11 180,3 195,19 210,11 240,11 270,11 285,5 300,17 315,11 350,11 390,11" stroke={C.greenLight} strokeWidth="1.5" fill="none" />
-        </svg>
-        <div style={S.dashCurve} />
-      </div>
 
-      {/* Body */}
-      <div style={S.dashBody}>
-        {/* Status banner */}
-        <div style={S.statusBanner}>
-          <StatusDot />
-          <div style={S.statusTxt}>
-            <span style={S.statusBold}>{t("status.active")} — </span>
-            {t("status.msg")}
-          </div>
-        </div>
 
-        <div style={S.sectionLbl}>{t("section.explore")}</div>
-        <div style={S.actionGrid}>
-          <ActionCard style={S.cardPkg} iconStyle={S.cardIcon} icon="💊"
-            title={t("card.pkg.title")} desc={t("card.pkg.desc")}
-            onPress={onPackages} />
-          <ActionCard style={S.cardLoc} iconStyle={S.cardIcon} icon="📍"
-            title={t("card.loc.title")} desc={t("card.loc.desc")}
-            onPress={onLocations} />
-          <ActionCard style={{ ...S.actionCard, ...S.cardNhis }} iconStyle={{ ...S.cardIcon, ...S.cardIconNhis }} icon="🪪"
-            title={t("card.nhis.title")} desc={t("card.nhis.desc")}
-            titleStyle={S.cardTitleNhis} descStyle={S.cardDescNhis}
-            arrowStyle={{ color:C.charcoal, opacity:.35 }}
-            onPress={() => {}} isNhis />
-        </div>
 
-        <div style={S.sectionLbl}>{t("section.stats")}</div>
-        <div style={S.quickStats}>
-          {[
-            { num:"150",  key:"qstat.districts" },
-            { num:"350+", key:"qstat.points"    },
-            { num:"2027", key:"qstat.national"  },
-          ].map(s => (
-            <div key={s.key} style={S.qstat}>
-              <div style={S.qstatNum}>{s.num}</div>
-              <div style={S.qstatLbl}>{t(s.key)}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function ActionCard({ style, iconStyle, icon, title, desc, titleStyle, descStyle, arrowStyle, onPress, isNhis }) {
-  const [hover, setHover] = useState(false);
-  return (
-    <button
-      style={{ ...S.actionCard, ...(isNhis ? {} : style), ...(isNhis ? style : {}), ...(hover ? { transform:"translateY(-2px)", boxShadow:"0 8px 32px rgba(0,0,0,.14)" } : {}) }}
-      onClick={onPress}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-    >
-      <div style={iconStyle}>{icon}</div>
-      <div style={S.cardText}>
-        <div style={{ ...S.cardTitle, ...(titleStyle || {}) }}>{title}</div>
-        <div style={{ ...S.cardDesc, ...(descStyle || {}) }}>{desc}</div>
-      </div>
-      <div style={{ ...S.cardArrow, ...(arrowStyle || {}) }}>›</div>
-    </button>
-  );
-}
 
-// ─── PACKAGES SCREEN ──────────────────────────────────────
-function PackagesScreen({ t, onBack }) {
-  return (
-    <div style={S.screen}>
-      <div style={S.innerHeader}>
-        <button style={S.backBtn} onClick={onBack}>‹</button>
-        <div style={S.innerTitle}>{t("pkg.title")}</div>
-        <div style={S.innerSub}>{t("pkg.sub")}</div>
-      </div>
-      <div style={S.innerBody}>
-        {PACKAGES.map((pkg, i) => (
-          <div key={i} style={S.pkgCard}>
-            <div style={S.pkgHead}>
-              <span style={S.pkgEmoji}>{pkg.emoji}</span>
-              <span style={S.pkgName}>{t(pkg.nameKey)}</span>
-              <span style={S.pkgBadge}>{t("badge.free")}</span>
-            </div>
-            <div style={S.pkgItems}>
-              {pkg.items.map(ik => (
-                <div key={ik} style={S.pkgItem}>
-                  <span style={S.pkgCheck}>✓</span>
-                  <span>{t(ik)}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
-// ─── LOCATIONS SCREEN ─────────────────────────────────────
-function LocationsScreen({ t, onBack }) {
-  const [filter, setFilter] = useState("all");
-  const filters = [
-    { key:"all",    label:"filter.all"    },
-    { key:"chps",   label:"filter.chps"   },
-    { key:"health", label:"filter.health" },
-    { key:"poly",   label:"filter.poly"   },
-    { key:"mobile", label:"filter.mobile" },
-  ];
-  const iconStyles = { chps:S.locIconChps, health:S.locIconHealth, poly:S.locIconPoly, mobile:S.locIconMobile };
-  const visible = LOCATIONS.filter(l => filter === "all" || l.type === filter);
 
-  return (
-    <div style={S.screen}>
-      <div style={{ ...S.innerHeader, ...S.innerHeaderLoc }}>
-        <button style={S.backBtn} onClick={onBack}>‹</button>
-        <div style={S.innerTitle}>{t("loc.title")}</div>
-        <div style={S.innerSub}>{t("loc.sub")}</div>
-      </div>
-      <div style={S.innerBody}>
-        {/* Map placeholder with ping animation */}
-        <MapPlaceholder t={t} />
-
-        {/* Filters */}
-        <div style={{ ...S.filterRow, msOverflowStyle:"none", scrollbarWidth:"none" }}>
-          {filters.map(f => (
-            <button
-              key={f.key}
-              style={{ ...S.filterChip, ...(filter === f.key ? S.filterActive : {}) }}
-              onClick={() => setFilter(f.key)}
-            >{t(f.label)}</button>
-          ))}
-        </div>
-
-        {/* Location cards */}
-        {visible.map(loc => (
-          <div key={loc.id} style={S.locCard}>
-            <div style={{ ...S.locIconWrap, ...iconStyles[loc.type] }}>{loc.emoji}</div>
-            <div style={S.locInfo}>
-              <div style={S.locName}>{loc.name}</div>
-              <div style={S.locType}>{t(loc.typeKey)}</div>
-              <div style={S.locAddress}>{loc.address}</div>
-              <span style={{ ...S.locOpen, ...(loc.open ? {} : S.locClosed) }}>
-                {loc.open ? t("open.yes") : t("open.no")}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function MapPlaceholder({ t }) {
-  const [scale, setScale] = useState(1);
-  useEffect(() => {
-    let grow = true;
-    const id = setInterval(() => {
-      setScale(s => {
-        const next = grow ? s + 0.012 : s - 0.012;
-        if (next >= 1.4) grow = false;
-        if (next <= 1.0) grow = true;
-        return next;
-      });
-    }, 40);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <div style={S.mapPlaceholder}>
-      <div style={{ position:"absolute", width:100, height:100, borderRadius:"50%", border:`2px solid rgba(116,198,157,.3)`, transform:`scale(${scale})`, transition:"none" }} />
-      <div style={{ position:"absolute", width:52, height:52, borderRadius:"50%", border:`2px solid rgba(116,198,157,.5)`, transform:`scale(${scale * .85})`, transition:"none" }} />
-      <div style={S.mapPin}>📍</div>
-      <div style={S.mapCaption}>{t("map.caption")}</div>
-    </div>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════
-//  ROOT APP
-// ═══════════════════════════════════════════════════════════
-export default function App() {
-  const [lang, setLang] = useState(CONFIG.defaultLang);
-  const [screen, setScreen] = useState("onboarding"); // onboarding | dashboard | packages | locations
-
-  const t = (key) => CONFIG.strings[lang][key] ?? CONFIG.strings["en"][key] ?? key;
-  const toggleLang = () => setLang(l => l === "en" ? "fr" : "en");
-
-  const darkScreens = ["dashboard","packages","locations"];
-  const isDark = darkScreens.includes(screen);
-
-  return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        button { font-family: 'Inter', sans-serif; }
-        ::-webkit-scrollbar { display: none; }
-        @media (max-width: 430px) {
-          .device-shell { width: 100vw !important; height: 100dvh !important; border-radius: 0 !important; }
-        }
-      `}</style>
-
-      <div style={S.safeArea}>
-        <div className="device-shell" style={S.device}>
-          <div style={S.notch} />
-
-          <LangToggle lang={lang} onToggle={toggleLang} dark={isDark} />
-
-          {screen === "onboarding" && (
-            <OnboardingScreen lang={lang} t={t} onDone={() => setScreen("dashboard")} />
-          )}
-          {screen === "dashboard" && (
-            <DashboardScreen t={t} onPackages={() => setScreen("packages")} onLocations={() => setScreen("locations")} />
-          )}
-          {screen === "packages" && (
-            <PackagesScreen t={t} onBack={() => setScreen("dashboard")} />
-          )}
-          {screen === "locations" && (
-            <LocationsScreen t={t} onBack={() => setScreen("dashboard")} />
-          )}
-        </div>
-      </div>
-    </>
-  );
-}
